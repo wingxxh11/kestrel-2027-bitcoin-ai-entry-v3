@@ -46,8 +46,15 @@ const anchors: string[] = [
 ];
 
 function checkSurface(text: string): void {
-  if (text.length < 1 || text.length > 200) {
-    throw new Error(`entry length ${text.length} outside 1..200`);
+  // The sealed scorer counts characters of UTF-8 text; guard both
+  // the character count and the encoded byte length so the surface
+  // stays valid under either reading (153 chars, 155 bytes: the
+  // em dash encodes to 3 bytes).
+  const bytes = Buffer.byteLength(text, "utf8");
+  if (text.length < 1 || text.length > 200 || bytes > 200) {
+    throw new Error(
+      `entry surface ${text.length} chars / ${bytes} bytes outside 1..200`
+    );
   }
   if (text.trim().length === 0) {
     throw new Error("entry is whitespace-only");
