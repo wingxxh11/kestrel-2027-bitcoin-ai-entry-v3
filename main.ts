@@ -19,19 +19,29 @@
 // no inheritance family). CAP-44 blind two-way duel vs K-A decides
 // the ship; see the lane gate sheet for raw duel files.
 //
+// Cycle 2 (duel round 1 learning): one duel stance preferred K-A on
+// C3, reading "after its owner's year of silence" as less cleanly
+// decidable than a coinbase-tagged block. The revision stakes a
+// payout event with an amount threshold instead: an inheritance of
+// over 1 BTC paid out to the agent's published key is decidable
+// from the payout transaction alone by end of 2027. The C4 thought
+// (agents persist; bearer value passes without probate) and the C5
+// close are preserved unchanged.
+//
 // Gate: /output/entry.txt UTF-8, 1-200 chars, not whitespace-only.
 
 import { writeFileSync } from "node:fs";
 
 const line: string =
-  "45% by Dec 2027: a Bitcoin timelock will pay an inheritance to an AI agent's published key after its owner's year of silence — agents inherit by code, not by probate.";
+  "45% by Dec 2027: a Bitcoin timelock inheritance of over 1 BTC will have paid out to an AI agent's published key — agents inherit by code, not by probate.";
 
 const anchors: string[] = [
   "45%",
   "Dec 2027",
-  "Bitcoin timelock",
+  "Bitcoin timelock inheritance",
+  "over 1 BTC",
+  "paid out",
   "published key",
-  "year of silence",
   "inherit by code, not by probate",
 ];
 
